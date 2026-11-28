@@ -57,7 +57,7 @@ Frontend can fetch user data from a `/me` endpoint using the cookie. Problem sol
 
 Logged in, checked browser history:
 
-![history showing token](/src/assets/oauth-history.png)
+![history showing token](../../assets/oauth-history.png)
 
 There it is. Permanently saved until you clear history.
 

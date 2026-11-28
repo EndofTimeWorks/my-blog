@@ -14,77 +14,71 @@ const { title, description, pubDate, heroImage } = Astro.props;
         <meta charset="utf-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width" />
-        <title>{title} // BLOG</title>
+        <title>{title} // endoftime.works</title>
         <meta name="description" content={description} />
     </head>
-    <body class="min-h-screen">
-        <main class="max-w-3xl mx-auto px-4 py-12">
-            <a
-                href="/posts"
-                class="text-sm mb-8 inline-block"
-                style="color: var(--text-muted);"
-            >
-                ← back to posts
-            </a>
-            <a
-                href="https://endoftime.works"
-                class="text-sm"
-                style="color: var(--text-muted);"
-            >
-                main site →
-            </a>
-
-            <article>
-                <header
-                    class="mb-8 pb-6"
-                    style="border-bottom: 1px solid var(--border-color);"
-                >
-                    <p
-                        class="text-xs mono mb-2"
-                        style="color: var(--purple-dim);"
+    <body class="min-h-screen px-4 py-8">
+        <main class="win max-w-3xl mx-auto">
+            <div class="win__bar">
+                <span>{title}</span>
+                <span>
+                    <a href="/posts">← posts</a> &middot;
+                    <a href="https://endoftime.works">endoftime.works</a>
+                </span>
+            </div>
+            <div class="win__body">
+                <article>
+                    <header
+                        class="mb-8 pb-6"
+                        style="border-bottom: 1px solid var(--border-color);"
                     >
-                        <FormattedDate date={pubDate} />
-                    </p>
-                    <h1 class="text-4xl font-bold cyber-title mb-3">{title}</h1>
-                    <p style="color: var(--text-muted);">{description}</p>
-                    {
-                        heroImage && (
-                            <Image
-                                src={heroImage}
-                                format="webp"
-                                alt={title}
-                                class="mt-6"
-                                style="border: 1px solid var(--border-color);"
-                            />
-                        )
-                    }
-                </header>
+                        <p class="text-xs mono mb-2" style="color: var(--text-muted);">
+                            <FormattedDate date={pubDate} />
+                        </p>
+                        <h1 class="text-3xl font-bold cyber-title mb-3">
+                            {title}
+                        </h1>
+                        <p style="color: var(--text-muted);">{description}</p>
+                        {
+                            heroImage && (
+                                <Image
+                                    src={heroImage}
+                                    format="webp"
+                                    alt={title}
+                                    class="mt-6"
+                                    style="border: 1px solid #000;"
+                                />
+                            )
+                        }
+                    </header>
 
-                <div class="post-content">
-                    <slot />
-                </div>
-            </article>
-            <section
-                class="mt-12 pt-8"
-                style="border-top: 1px solid var(--border-color);"
-            >
-                <h2 class="text-2xl font-bold cyber-title mb-6">Comments</h2>
-                <script
-                    src="https://giscus.app/client.js"
-                    data-repo="EndofTimeWorks/my-blog"
-                    data-repo-id="R_kgDOQuawww"
-                    data-category="General"
-                    data-category-id="DIC_kwDOQuaww84C1ANc"
-                    data-mapping="pathname"
-                    data-strict="0"
-                    data-reactions-enabled="1"
-                    data-emit-metadata="0"
-                    data-input-position="top"
-                    data-theme="preferred_color_scheme"
-                    data-lang="en"
-                    crossorigin="anonymous"
-                    async></script>
-            </section>
+                    <div class="post-content">
+                        <slot />
+                    </div>
+                </article>
+
+                <section
+                    class="mt-12 pt-8"
+                    style="border-top: 1px solid var(--border-color);"
+                >
+                    <h2 class="text-xl font-bold cyber-title mb-6">Comments</h2>
+                    <script
+                        src="https://giscus.app/client.js"
+                        data-repo="EndofTimeWorks/my-blog"
+                        data-repo-id="R_kgDOQuawww"
+                        data-category="General"
+                        data-category-id="DIC_kwDOQuaww84C1ANc"
+                        data-mapping="pathname"
+                        data-strict="0"
+                        data-reactions-enabled="1"
+                        data-emit-metadata="0"
+                        data-input-position="top"
+                        data-theme="light"
+                        data-lang="en"
+                        crossorigin="anonymous"
+                        async></script>
+                </section>
+            </div>
         </main>
     </body>
 </html>

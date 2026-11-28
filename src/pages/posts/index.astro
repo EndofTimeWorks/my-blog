@@ -13,58 +13,54 @@ const posts = (await getCollection("blog")).sort(
         <meta charset="utf-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width" />
-        <title>// POSTS</title>
+        <title>posts // endoftime.works</title>
     </head>
-    <body class="min-h-screen">
-        <main class="max-w-3xl mx-auto px-4 py-12">
-            <a
-                href="/"
-                class="text-sm mb-8 inline-block"
-                style="color: var(--text-muted);"
-            >
-                ← back to home
-            </a>
-
-            <header class="mb-10">
-                <h1 class="text-4xl font-bold cyber-title">// POSTS</h1>
-                <p style="color: var(--text-muted);" class="mt-2">
-                    Transmissions from the void
+    <body class="min-h-screen px-4 py-8">
+        <main class="win max-w-3xl mx-auto">
+            <div class="win__bar">
+                <span>C:\blog\posts</span>
+                <span>
+                    <a href="/">home</a> &middot;
+                    <a href="https://endoftime.works">endoftime.works</a>
+                </span>
+            </div>
+            <div class="win__body">
+                <h1 class="text-3xl font-bold cyber-title mb-1">Posts</h1>
+                <p class="mb-8" style="color: var(--text-muted);">
+                    {posts.length} file(s)
                 </p>
-            </header>
 
-            {
-                posts.length === 0 && (
-                    <p style="color: var(--text-muted);" class="mono">
-                        [ NO_DATA_FOUND ]
-                    </p>
-                )
-            }
-
-            <div class="space-y-4">
                 {
-                    posts.map((post) => (
-                        <article class="cyber-card p-5">
-                            <a
-                                href={`/posts/${post.id}`}
-                                class="text-xl font-semibold block mb-2"
-                            >
-                                {post.data.title}
-                            </a>
-                            <p
-                                style="color: var(--text-muted);"
-                                class="text-sm mb-3"
-                            >
-                                {post.data.description}
-                            </p>
-                            <p
-                                class="text-xs mono"
-                                style="color: var(--purple-dim);"
-                            >
-                                <FormattedDate date={post.data.pubDate} />
-                            </p>
-                        </article>
-                    ))
+                    posts.length === 0 && (
+                        <p class="mono" style="color: var(--text-muted);">
+                            [ empty ]
+                        </p>
+                    )
                 }
+
+                <div class="space-y-3">
+                    {
+                        posts.map((post) => (
+                            <article class="cyber-card p-4">
+                                <a
+                                    href={`/posts/${post.id}`}
+                                    class="text-lg font-semibold block mb-1"
+                                >
+                                    {post.data.title}
+                                </a>
+                                <p
+                                    style="color: var(--text-muted);"
+                                    class="text-sm mb-2"
+                                >
+                                    {post.data.description}
+                                </p>
+                                <p class="text-xs mono" style="color: var(--text-muted);">
+                                    <FormattedDate date={post.data.pubDate} />
+                                </p>
+                            </article>
+                        ))
+                    }
+                </div>
             </div>
         </main>
     </body>
