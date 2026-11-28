@@ -5,7 +5,11 @@ const ORIGIN = "https://blog.endoftime.works";
 // Static post index, read by the terminal on https://endoftime.works.
 export async function GET() {
     const posts = (await getCollection("blog"))
-        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+        .sort(
+            (a, b) =>
+                b.data.pubDate.valueOf() - a.data.pubDate.valueOf() ||
+                b.id.localeCompare(a.id, "en", { numeric: true }),
+        )
         .map((post) => ({
             slug: post.id,
             title: post.data.title,
