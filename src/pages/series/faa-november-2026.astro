@@ -1,0 +1,74 @@
+---
+import { getCollection } from "astro:content";
+import FormattedDate from "../../components/FormattedDate.astro";
+import "../../styles/global.css";
+
+const posts = (
+    await getCollection("blog", ({ data }) => data.series === "faa-november-2026")
+).sort((a, b) => (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0));
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width" />
+        <title>FAA ground stop // endoftime.works</title>
+        <meta
+            name="description"
+            content="Updates on the November 13, 2026 FAA nationwide ground stop."
+        />
+    </head>
+    <body class="min-h-screen px-4 py-8">
+        <main class="win max-w-3xl mx-auto">
+            <div class="win__bar">
+                <span>C:\blog\series\faa-november-2026</span>
+                <span>
+                    <a href="/posts">← posts</a> &middot;
+                    <a href="https://endoftime.works">endoftime.works</a>
+                </span>
+            </div>
+            <div class="win__body">
+                <header class="mb-8">
+                    <p class="text-xs mono mb-2" style="color: var(--text-muted);">
+                        NOV 2026 / AVIATION
+                    </p>
+                    <h1 class="text-3xl font-bold cyber-title mb-3">
+                        FAA nationwide ground stop
+                    </h1>
+                    <p style="color: var(--text-muted);">
+                        the live stop, the briefing, the router thing, the aftermath, and a
+                        later update. in the order the information came out.
+                    </p>
+                    <p class="mt-4 text-sm" style="color: var(--text-muted);">
+                        archive note: updates 1 to 5 are the messages i actually sent
+                        while this was happening (13 to 16 nov), word for word, added to
+                        the blog on 28 nov. the dates on them are when i sent them, not
+                        when the pages went up. update 6 is dated the day i wrote it.
+                    </p>
+                </header>
+                <div class="space-y-3">
+                    {
+                        posts.map((post) => (
+                            <article class="cyber-card p-4">
+                                <p class="text-xs mono mb-1" style="color: var(--text-muted);">
+                                    UPDATE {post.data.seriesOrder} /{" "}
+                                    <FormattedDate date={post.data.pubDate} />
+                                </p>
+                                <a
+                                    class="text-lg font-semibold block mb-1"
+                                    href={`/posts/${post.id}`}
+                                >
+                                    {post.data.title}
+                                </a>
+                                <p class="text-sm" style="color: var(--text-muted);">
+                                    {post.data.description}
+                                </p>
+                            </article>
+                        ))
+                    }
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

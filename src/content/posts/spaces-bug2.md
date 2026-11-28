@@ -1,7 +1,7 @@
 ---
 title: "OAuth Token Leak in Hack Club Spaces"
 description: "Your auth token is in your browser history"
-pubDate: 15 Jan 2026
+pubDate: 2026-01-15T20:31:28Z
 heroImage: /src/assets/oauth-url.png
 ---
 
@@ -57,7 +57,7 @@ Frontend can fetch user data from a `/me` endpoint using the cookie. Problem sol
 
 Logged in, checked browser history:
 
-![history showing token](/src/assets/oauth-history.png)
+![history showing token](../../assets/oauth-history.png)
 
 There it is. Permanently saved until you clear history.
 

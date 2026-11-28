@@ -1,90 +1,128 @@
 @import "tailwindcss";
 
+/* Same classic flat desktop as endoftime.works: teal desktop, gray bevelled
+   window, navy title bar, white reading area. Old variable names are kept so
+   the inline styles in the pages keep working. */
 :root {
-    --bg-deep: #0a0a0f;
-    --bg-surface: #12121a;
-    --bg-elevated: #1a1a24;
-    --purple-dim: #6b21a8;
-    --purple-main: #a855f7;
-    --purple-bright: #c084fc;
-    --cyan-accent: #22d3ee;
-    --text-primary: #e2e2f0;
-    --text-muted: #8888a0;
-    --border-color: #2a2a3a;
+    --desk: #008080;
+    --face: #c0c0c0;
+    --hi: #fff;
+    --lo: #808080;
+    --navy: #000080;
+
+    --bg-deep: var(--desk);
+    --bg-surface: #fff;
+    --bg-elevated: #efefef;
+    --purple-dim: #555;
+    --purple-main: var(--navy);
+    --purple-bright: var(--navy);
+    --cyan-accent: #0000ee;
+    --text-primary: #000;
+    --text-muted: #555;
+    --border-color: #808080;
 }
 
 body {
-    background-color: var(--bg-deep);
+    background-color: var(--desk);
     color: var(--text-primary);
-    font-family: "Segoe UI", system-ui, sans-serif;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0, 0, 0, 0.03) 2px,
-        rgba(0, 0, 0, 0.03) 4px
-    );
-    z-index: 9999;
+    font-family:
+        ui-monospace, "JetBrains Mono", "Cascadia Code", "Fira Code", Menlo,
+        Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
 a {
-    color: var(--purple-bright);
-    text-decoration: none;
-    transition: color 0.2s ease;
+    color: var(--cyan-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 a:hover {
-    color: var(--cyan-accent);
+    color: var(--navy);
 }
 
 code,
 pre,
 .mono {
-    font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    font-family:
+        ui-monospace, "JetBrains Mono", "Cascadia Code", "Fira Code", Menlo,
+        Consolas, monospace;
+}
+
+/* window chrome */
+.win {
+    padding: 3px;
+    background: var(--face);
+    box-shadow:
+        inset 1px 1px 0 var(--hi),
+        inset -1px -1px 0 var(--lo),
+        0 0 0 1px #000,
+        5px 5px 0 #000;
+}
+
+.win__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 24px;
+    padding: 0 6px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    text-shadow: 1px 1px 0 #000;
+}
+
+.win__bar a {
+    color: #fff;
+    font-weight: 400;
+}
+
+.win__body {
+    margin-top: 3px;
+    padding: 24px 28px 32px;
+    background: #fff;
+    box-shadow:
+        inset 1px 1px 0 var(--lo),
+        inset -1px -1px 0 var(--hi),
+        0 0 0 1px #000;
 }
 
 .cyber-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-left: 3px solid var(--purple-main);
-    transition: all 0.2s ease;
+    background: #fff;
+    border: 1px solid var(--lo);
+    transition: none;
 }
 
 .cyber-card:hover {
-    background: var(--bg-elevated);
-    border-left-color: var(--cyan-accent);
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.1);
+    border-color: var(--navy);
+    background: #f4f4ff;
 }
 
 .cyber-btn {
-    background: transparent;
-    border: 1px solid var(--purple-main);
-    color: var(--purple-bright);
-    padding: 0.75rem 1.5rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    transition: all 0.2s ease;
-    position: relative;
+    display: inline-block;
+    padding: 6px 16px;
+    color: #000;
+    text-decoration: none;
+    background: var(--face);
+    box-shadow:
+        inset 1px 1px 0 var(--hi),
+        inset -1px -1px 0 var(--lo),
+        0 0 0 1px #000;
 }
 
 .cyber-btn:hover {
-    background: var(--purple-main);
-    color: white;
-    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+    color: #000;
+}
+
+.cyber-btn:active {
+    box-shadow:
+        inset 1px 1px 0 var(--lo),
+        inset -1px -1px 0 var(--hi),
+        0 0 0 1px #000;
 }
 
 .cyber-title {
-    color: var(--purple-bright);
-    text-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+    color: var(--navy);
 }

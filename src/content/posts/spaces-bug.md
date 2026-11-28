@@ -1,7 +1,7 @@
 ---
 title: "Finding a CSRF Vuln in Hack Club Spaces"
 description: "How I found a bug by reading source code"
-pubDate: 15 Jan 2026
+pubDate: 2026-01-15T20:31:28Z
 ---
 
 Was planning on using spaces for my APCSA class and show it to my peers, teacher asked me if the code was secure and asked me to check it.... i ended up finding a CSRF bug in the admin panel. Here's how.
