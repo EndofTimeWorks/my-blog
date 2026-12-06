@@ -2,11 +2,13 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import FormattedDate from "../components/FormattedDate.astro";
+import Analytics from "../components/Analytics.astro";
+import "katex/dist/katex.min.css";
 import "../styles/global.css";
 import "../styles/post.css";
 
-type Props = CollectionEntry<"blog">["data"];
-const { title, description, pubDate, heroImage, series, seriesOrder } = Astro.props;
+type Props = CollectionEntry<"blog">["data"] & { readingMinutes: number };
+const { title, description, pubDate, heroImage, series, seriesOrder, readingMinutes } = Astro.props;
 ---
 
 <html lang="en">
@@ -16,9 +18,10 @@ const { title, description, pubDate, heroImage, series, seriesOrder } = Astro.pr
         <meta name="viewport" content="width=device-width" />
         <title>{title} // endoftime.works</title>
         <meta name="description" content={description} />
+        <Analytics />
     </head>
-    <body class="min-h-screen px-4 py-8">
-        <main class="win max-w-3xl mx-auto">
+    <body class="min-h-screen px-2 py-4 sm:px-4 sm:py-8">
+        <main class="win max-w-5xl mx-auto">
             <div class="win__bar">
                 <span>{title}</span>
                 <span>
@@ -42,7 +45,7 @@ const { title, description, pubDate, heroImage, series, seriesOrder } = Astro.pr
                             )
                         }
                         <p class="text-xs mono mb-2" style="color: var(--text-muted);">
-                            <FormattedDate date={pubDate} />
+                            <FormattedDate date={pubDate} /> · about {readingMinutes} min read
                         </p>
                         <h1 class="text-3xl font-bold cyber-title mb-3">
                             {title}

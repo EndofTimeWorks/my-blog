@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import FormattedDate from "../../components/FormattedDate.astro";
+import Analytics from "../../components/Analytics.astro";
 import "../../styles/global.css";
 
 const posts = (await getCollection("blog")).sort(
@@ -16,6 +17,7 @@ const posts = (await getCollection("blog")).sort(
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width" />
         <title>posts // endoftime.works</title>
+        <Analytics />
     </head>
     <body class="min-h-screen px-4 py-8">
         <main class="win max-w-3xl mx-auto">

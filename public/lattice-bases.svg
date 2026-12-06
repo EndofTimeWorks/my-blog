@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" role="img" aria-labelledby="title desc">
+  <title id="title">Two bases for the same two-dimensional lattice</title>
+  <desc id="desc">The left grid uses horizontal vector (1, 0) and vertical vector (0, 1). The right uses diagonal vectors (2, 1) and (3, 2). Both describe the same integer-coordinate points.</desc>
+  <style>
+    text { font: 15px system-ui, sans-serif; fill: #17213b; }
+    .small { font-size: 13px; }
+    .strong { font-weight: 700; }
+    .grid { fill: #7186a8; }
+    .axis { stroke: #a6b5ca; stroke-width: 1; }
+    .a { stroke: #005ba8; stroke-width: 4; marker-end: url(#blue); filter: url(#rough); }
+    .b { stroke: #a83e35; stroke-width: 4; marker-end: url(#red); filter: url(#rough); }
+  </style>
+  <defs>
+    <filter id="rough" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="1" seed="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/></filter>
+    <pattern id="dots" width="45" height="45" patternUnits="userSpaceOnUse"><circle class="grid" cx="22.5" cy="22.5" r="3"/></pattern>
+    <marker id="blue" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5" fill="none" stroke="#005ba8" stroke-width="1"/></marker>
+    <marker id="red" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5" fill="none" stroke="#a83e35" stroke-width="1"/></marker>
+  </defs>
+  <rect width="760" height="390" fill="#fffdf7"/>
+  <text class="strong" x="190" y="31" text-anchor="middle">easy-to-read basis</text><text class="strong" x="570" y="31" text-anchor="middle">less obvious basis</text>
+  <g transform="translate(45 55)"><rect width="290" height="235" fill="url(#dots)"/><line class="axis" x1="22.5" y1="202.5" x2="280" y2="202.5"/><line class="axis" x1="22.5" y1="202.5" x2="22.5" y2="12"/><line class="a" x1="22.5" y1="202.5" x2="67.5" y2="202.5"/><line class="b" x1="22.5" y1="202.5" x2="22.5" y2="157.5"/><text x="82" y="225">(1, 0)</text><text x="34" y="147">(0, 1)</text></g>
+  <g transform="translate(425 55)"><rect width="290" height="235" fill="url(#dots)"/><line class="axis" x1="22.5" y1="202.5" x2="280" y2="202.5"/><line class="axis" x1="22.5" y1="202.5" x2="22.5" y2="12"/><line class="a" x1="22.5" y1="202.5" x2="112.5" y2="157.5"/><line class="b" x1="22.5" y1="202.5" x2="157.5" y2="112.5"/><text x="116" y="184">(2, 1)</text><text x="165" y="111">(3, 2)</text></g>
+  <text class="small" x="380" y="320" text-anchor="middle">same points, different directions used to describe them</text>
+  <text class="small" x="380" y="347" text-anchor="middle">whole-number additions and subtractions of either pair reach every dot</text>
+</svg>
