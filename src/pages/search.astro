@@ -1,0 +1,52 @@
+---
+import Analytics from "../components/Analytics.astro";
+import SiteMeta from "../components/SiteMeta.astro";
+import "../styles/global.css";
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width" />
+        <title>search posts // endoftime.works</title>
+        <meta name="description" content="Search posts on the endoftime.works blog." />
+        <SiteMeta title="search posts // endoftime.works" description="Search posts on the endoftime.works blog." />
+        <Analytics />
+        <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+        <script is:inline defer src="/pagefind/pagefind-ui.js"></script>
+        <script is:inline>
+            window.addEventListener("DOMContentLoaded", () => {
+                if (typeof PagefindUI === "undefined") {
+                    document.querySelector("#search").textContent = "Search is available in the built site. Run npm run build, then npm run preview.";
+                    return;
+                }
+                new PagefindUI({ element: "#search", showSubResults: true });
+            });
+        </script>
+        <style>
+            #search {
+                --pagefind-ui-primary: #000080;
+                --pagefind-ui-text: #000;
+                --pagefind-ui-background: #fff;
+                --pagefind-ui-border: #808080;
+                --pagefind-ui-border-width: 1px;
+                --pagefind-ui-border-radius: 0;
+                --pagefind-ui-font: system-ui, sans-serif;
+            }
+        </style>
+    </head>
+    <body class="min-h-screen px-4 py-8">
+        <main class="win max-w-3xl mx-auto">
+            <div class="win__bar">
+                <span>C:\blog\search</span>
+                <span><a href="/posts">← posts</a> &middot; <a href="https://endoftime.works">endoftime.works</a></span>
+            </div>
+            <div class="win__body">
+                <h1 class="text-3xl font-bold cyber-title mb-2">Search posts</h1>
+                <p class="mb-6" style="color: var(--text-muted);">Search the articles and their explanations.</p>
+                <div id="search"></div>
+            </div>
+        </main>
+    </body>
+</html>

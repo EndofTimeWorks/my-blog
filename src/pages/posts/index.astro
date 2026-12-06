@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import FormattedDate from "../../components/FormattedDate.astro";
 import Analytics from "../../components/Analytics.astro";
+import SiteMeta from "../../components/SiteMeta.astro";
 import "../../styles/global.css";
 
 const posts = (await getCollection("blog")).sort(
@@ -17,6 +18,8 @@ const posts = (await getCollection("blog")).sort(
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width" />
         <title>posts // endoftime.works</title>
+        <meta name="description" content="All posts on the endoftime.works blog." />
+        <SiteMeta title="posts // endoftime.works" description="All posts on the endoftime.works blog." />
         <Analytics />
     </head>
     <body class="min-h-screen px-4 py-8">
@@ -30,6 +33,7 @@ const posts = (await getCollection("blog")).sort(
             </div>
             <div class="win__body">
                 <h1 class="text-3xl font-bold cyber-title mb-1">Posts</h1>
+                <p class="text-sm mb-3"><a href="/search">search posts</a> · <a href="/rss.xml">RSS feed</a></p>
                 <p class="mb-8" style="color: var(--text-muted);">
                     {posts.length} file(s)
                 </p>

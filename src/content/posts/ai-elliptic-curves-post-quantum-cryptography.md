@@ -30,7 +30,6 @@ pubDate: 2026-12-05
 - [what does it actually mean to break cryptography?](#what-does-it-actually-mean-to-break-cryptography)
 - [what i would prioritise rn](#what-i-would-prioritise-rn)
 - [glossary](#glossary)
-- [changelog](#changelog)
 
 ok, there are 2 separate AI and cryptography stories getting mixed together rn. one concerns weaknesses privately reported to the US government. the other is Anthropic's public research on lattice cryptography. they're not the same discovery.
 
