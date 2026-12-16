@@ -207,7 +207,7 @@ you can patch an OpenSSL implementation bug. OpenSSL is software that many appli
 
 we still don't know whether the private findings concern ECDLP at all. the suspicion around 256-bit elliptic curves comes from how organisations are responding, not from a published attack.
 
-the [NSA's advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) calls for an immediate acceleration of the transition to post-quantum cryptography (PQC).
+the [NSA's advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) ([accessible PDF copy](https://www.aha.org/system/files/media/file/2026/12/national-security-agency-cybersecurity-advisory-immediate-actions-to-push-toward-post-quantum-december-2026.pdf)) calls for an immediate acceleration of the transition to post-quantum cryptography (PQC).
 
 it's worth being clear abt who that advisory is actually directed at. the NSA is specifically addressing the people responsible for US national security systems (NSS), including their operators and vendors. it isn't announcing a universal ban on every other algorithm for every computer on the internet.
 
@@ -865,7 +865,7 @@ using a larger authentication key doesn't necessarily do anything to protect you
 
 for HNDL protection, you'd want to ensure you're actually negotiating something like `mlkem768x25519-sha256`, which [OpenSSH has preferred by default since version 10.0](https://www.openssh.org/releasenotes.html).
 
-for authentication, OpenSSH 10.6 introduced the enabled hybrid signature algorithm `ssh-mldsa44-ed25519`, combining ML-DSA-44 and Ed25519. version 10.6p2 additionally enabled its use for SSH CA signatures: an SSH CA signs certificates saying which user or server key should be trusted. that's a separate trust setup from the public website CAs above.
+for authentication, [OpenSSH 10.4](https://www.openssh.org/releasenotes.html) introduced experimental support for hybrid ML-DSA-44 and Ed25519 signatures, disabled by default. OpenSSH 10.6 enabled the scheme under the name `ssh-mldsa44-ed25519`. version 10.6p2 additionally enabled its use for SSH CA signatures: an SSH CA signs certificates saying which user or server key should be trusted. that's a separate trust setup from the public website CAs above.
 
 on sufficiently recent OpenSSH installations, both pieces can now use hybrid PQC.
 
@@ -1145,3 +1145,5 @@ there are quite a few acronyms in this article, so if you've forgotten what one 
 | X25519 / Ed25519 | classical elliptic-curve key agreement / digital signature schemes |
 
 *last updated: December 5th, 2026.*
+
+*correction, December 15th, 2026: experimental support for hybrid ML-DSA-44 and Ed25519 signatures was introduced in OpenSSH 10.4, not 10.6. version 10.6 enabled the scheme. the relevant paragraph and the link to the NSA's technical advisory have been corrected.*
