@@ -1,7 +1,7 @@
 ---
 title: "faa update, two weeks later"
 description: "nov 28: still no published root cause, the router pause, and stuff i got wrong in the earlier posts"
-pubDate: 2026-11-28T18:50:00Z
+pubDate: "2026-11-28T18:50:00Z"
 series: "faa-november-2026"
 seriesOrder: 6
 ---

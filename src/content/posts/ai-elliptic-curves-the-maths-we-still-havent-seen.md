@@ -1,7 +1,7 @@
 ---
 title: "AI, elliptic curves and the maths we still haven't seen"
 description: "ten days later: the new ECDLP papers, what Lean actually verified, the certificate deadlines and why i'm still advocating for hybrid cryptography."
-pubDate: 2026-12-15
+pubDate: "2026-12-15"
 ---
 
 it's been ten days since [my original article](/posts/ai-elliptic-curves-post-quantum-cryptography) on AI-assisted cryptanalysis and the rather sudden urgency surrounding post-quantum cryptography.

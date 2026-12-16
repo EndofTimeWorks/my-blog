@@ -1,7 +1,7 @@
 ---
 title: Buenos Dias!
 description: Hola
-pubDate: 24 Dec 2025
+pubDate: "2025-12-24"
 ---
 # First post!
 

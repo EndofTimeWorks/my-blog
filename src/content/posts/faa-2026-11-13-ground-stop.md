@@ -1,8 +1,8 @@
 ---
 title: "FAA just stopped departures nationwide"
 description: "the nationwide ground stop on friday, as it was happening"
-pubDate: 2026-11-13T23:20:00Z
-archiveDate: 2026-11-28
+pubDate: "2026-11-13T23:20:00Z"
+archiveDate: "2026-11-28"
 series: "faa-november-2026"
 seriesOrder: 1
 ---

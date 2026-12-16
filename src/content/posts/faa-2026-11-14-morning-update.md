@@ -1,8 +1,8 @@
 ---
 title: "saturday morning: the briefing and the numbers"
 description: "good morning and final update, after the white house briefing"
-pubDate: 2026-11-14T14:55:00Z
-archiveDate: 2026-11-28
+pubDate: "2026-11-14T14:55:00Z"
+archiveDate: "2026-11-28"
 series: "faa-november-2026"
 seriesOrder: 3
 ---

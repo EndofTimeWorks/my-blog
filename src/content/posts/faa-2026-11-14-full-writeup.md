@@ -1,8 +1,8 @@
 ---
 title: "the full write-up"
 description: "everything through saturday in one place: timeline, cause, SMART, backups, the knock-on, the politics"
-pubDate: 2026-11-14T15:36:00Z
-archiveDate: 2026-11-28
+pubDate: "2026-11-14T15:36:00Z"
+archiveDate: "2026-11-28"
 series: "faa-november-2026"
 seriesOrder: 4
 ---

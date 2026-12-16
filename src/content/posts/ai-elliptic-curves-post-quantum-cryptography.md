@@ -1,7 +1,7 @@
 ---
 title: "AI, elliptic curves and the sudden urgency of post-quantum cryptography"
 description: "what the AI labs actually said, why smaller elliptic curves are under scrutiny, and what is still a guess."
-pubDate: 2026-12-05
+pubDate: "2026-12-05"
 ---
 
 *what the AI labs actually said, why smaller elliptic curves are under scrutiny, and what is still a guess.*

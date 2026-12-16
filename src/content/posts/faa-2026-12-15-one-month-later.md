@@ -1,7 +1,7 @@
 ---
 title: "faa update, one month later"
 description: "dec 15: the failed installation, multicast, what happened to the backups, and a rather familiar outage in 2009"
-pubDate: 2026-12-15T23:59:00Z
+pubDate: "2026-12-16T05:03:03Z"
 series: "faa-november-2026"
 seriesOrder: 7
 ---

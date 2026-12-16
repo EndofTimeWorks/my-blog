@@ -1,8 +1,8 @@
 ---
 title: "monday: the FAA finally released a Q&A"
 description: "the two sites, the 1,000 connection attempts, HPE, the audits, funding, and the flight numbers"
-pubDate: 2026-11-16T20:47:00Z
-archiveDate: 2026-11-28
+pubDate: "2026-11-16T20:47:00Z"
+archiveDate: "2026-11-28"
 series: "faa-november-2026"
 seriesOrder: 5
 ---

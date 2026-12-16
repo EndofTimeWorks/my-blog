@@ -1,8 +1,8 @@
 ---
 title: "friday night: GS lifted, still no official cause"
 description: "the later friday updates: the cause reports, SMART, the cancellations, and the stop ending"
-pubDate: 2026-11-13T23:35:00Z
-archiveDate: 2026-11-28
+pubDate: "2026-11-13T23:35:00Z"
+archiveDate: "2026-11-28"
 series: "faa-november-2026"
 seriesOrder: 2
 ---

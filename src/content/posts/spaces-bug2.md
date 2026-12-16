@@ -1,7 +1,7 @@
 ---
 title: "OAuth Token Leak in Hack Club Spaces"
 description: "Your auth token is in your browser history"
-pubDate: 2026-01-15T20:31:28Z
+pubDate: "2026-01-15T20:31:28Z"
 heroImage: /src/assets/oauth-url.png
 ---
 
